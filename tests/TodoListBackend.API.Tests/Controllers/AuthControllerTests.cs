@@ -25,7 +25,7 @@ public class AuthControllerTests
     [Fact]
     public async Task Login_ValidCredentials_ShouldReturnOkWithToken()
     {
-        // Arrange
+        
         var loginDto = new LoginDto
         {
             Email = "test@example.com",
@@ -51,10 +51,10 @@ public class AuthControllerTests
             c.Password == loginDto.Password), It.IsAny<CancellationToken>()))
             .ReturnsAsync(authResponse);
 
-        // Act
+        
         var result = await _controller.Login(loginDto);
 
-        // Assert
+        
         result.Result.Should().BeOfType<OkObjectResult>();
         var okResult = result.Result as OkObjectResult;
         var apiResponse = okResult!.Value as ApiResponse<AuthResponseDto>;
@@ -70,7 +70,7 @@ public class AuthControllerTests
     [Fact]
     public async Task Login_InvalidCredentials_ShouldReturnOkWithFailureResponse()
     {
-        // Arrange
+        
         var loginDto = new LoginDto
         {
             Email = "test@example.com",
@@ -82,10 +82,9 @@ public class AuthControllerTests
             c.Password == loginDto.Password), It.IsAny<CancellationToken>()))
             .ThrowsAsync(new UnauthorizedAccessException("Invalid email or password"));
 
-        // Act
+        
         var result = await _controller.Login(loginDto);
 
-        // Assert
         result.Result.Should().BeOfType<UnauthorizedObjectResult>();
         var unauthorizedResult = result.Result as UnauthorizedObjectResult;
         var apiResponse = unauthorizedResult!.Value as ApiResponse<AuthResponseDto>;
@@ -99,14 +98,13 @@ public class AuthControllerTests
     [Fact]
     public async Task Login_InvalidModelState_ShouldReturnBadRequest()
     {
-        // Arrange
         _controller.ModelState.AddModelError("Email", "Email is required");
         var loginDto = new LoginDto();
 
-        // Act
+        
         var result = await _controller.Login(loginDto);
 
-        // Assert
+        
         result.Result.Should().BeOfType<BadRequestObjectResult>();
         _mockMediator.Verify(m => m.Send(It.IsAny<LoginCommand>(), It.IsAny<CancellationToken>()), Times.Never);
     }
@@ -114,7 +112,6 @@ public class AuthControllerTests
     [Fact]
     public async Task Register_ValidData_ShouldReturnOkWithSuccessResponse()
     {
-        // Arrange
         var registerDto = new RegisterDto
         {
             Email = "newuser@example.com",
@@ -144,10 +141,8 @@ public class AuthControllerTests
             c.LastName == registerDto.LastName), It.IsAny<CancellationToken>()))
             .ReturnsAsync(authResponse);
 
-        // Act
         var result = await _controller.Register(registerDto);
 
-        // Assert
         result.Result.Should().BeOfType<OkObjectResult>();
         var okResult = result.Result as OkObjectResult;
         var apiResponse = okResult!.Value as ApiResponse<AuthResponseDto>;
@@ -165,7 +160,6 @@ public class AuthControllerTests
     [Fact]
     public async Task Register_DuplicateEmail_ShouldReturnOkWithFailureResponse()
     {
-        // Arrange
         var registerDto = new RegisterDto
         {
             Email = "existing@example.com",
@@ -181,10 +175,8 @@ public class AuthControllerTests
             c.LastName == registerDto.LastName), It.IsAny<CancellationToken>()))
             .ThrowsAsync(new InvalidOperationException("User with this email already exists"));
 
-        // Act
         var result = await _controller.Register(registerDto);
 
-        // Assert
         result.Result.Should().BeOfType<BadRequestObjectResult>();
         var badRequestResult = result.Result as BadRequestObjectResult;
         var apiResponse = badRequestResult!.Value as ApiResponse<AuthResponseDto>;
@@ -198,15 +190,12 @@ public class AuthControllerTests
     [Fact]
     public async Task Register_InvalidModelState_ShouldReturnBadRequest()
     {
-        // Arrange
         _controller.ModelState.AddModelError("Email", "Email is required");
         _controller.ModelState.AddModelError("Password", "Password is required");
         var registerDto = new RegisterDto();
 
-        // Act
         var result = await _controller.Register(registerDto);
 
-        // Assert
         result.Result.Should().BeOfType<BadRequestObjectResult>();
         _mockMediator.Verify(m => m.Send(It.IsAny<RegisterCommand>(), It.IsAny<CancellationToken>()), Times.Never);
     }
@@ -214,10 +203,8 @@ public class AuthControllerTests
     [Fact]
     public async Task Login_WithNullDto_ShouldReturnBadRequest()
     {
-        // Act
         var result = await _controller.Login(null!);
 
-        // Assert
         result.Result.Should().BeOfType<BadRequestObjectResult>();
         _mockMediator.Verify(m => m.Send(It.IsAny<LoginCommand>(), It.IsAny<CancellationToken>()), Times.Never);
     }
@@ -225,10 +212,8 @@ public class AuthControllerTests
     [Fact]
     public async Task Register_WithNullDto_ShouldReturnBadRequest()
     {
-        // Act
         var result = await _controller.Register(null!);
 
-        // Assert
         result.Result.Should().BeOfType<BadRequestObjectResult>();
         _mockMediator.Verify(m => m.Send(It.IsAny<RegisterCommand>(), It.IsAny<CancellationToken>()), Times.Never);
     }
@@ -236,7 +221,6 @@ public class AuthControllerTests
     [Fact]
     public async Task Login_WithEmptyEmail_ShouldStillCallMediator()
     {
-        // Arrange
         var loginDto = new LoginDto
         {
             Email = "",
@@ -246,10 +230,8 @@ public class AuthControllerTests
         _mockMediator.Setup(m => m.Send(It.IsAny<LoginCommand>(), It.IsAny<CancellationToken>()))
             .ThrowsAsync(new UnauthorizedAccessException("Invalid email or password"));
 
-        // Act
         var result = await _controller.Login(loginDto);
 
-        // Assert
         result.Result.Should().BeOfType<UnauthorizedObjectResult>();
         _mockMediator.Verify(m => m.Send(It.IsAny<LoginCommand>(), It.IsAny<CancellationToken>()), Times.Once);
     }
@@ -257,7 +239,6 @@ public class AuthControllerTests
     [Fact]
     public async Task Register_WithEmptyFields_ShouldStillCallMediator()
     {
-        // Arrange
         var registerDto = new RegisterDto
         {
             Email = "",
@@ -269,10 +250,8 @@ public class AuthControllerTests
         _mockMediator.Setup(m => m.Send(It.IsAny<RegisterCommand>(), It.IsAny<CancellationToken>()))
             .ThrowsAsync(new InvalidOperationException("Invalid input"));
 
-        // Act
         var result = await _controller.Register(registerDto);
 
-        // Assert
         result.Result.Should().BeOfType<BadRequestObjectResult>();
         _mockMediator.Verify(m => m.Send(It.IsAny<RegisterCommand>(), It.IsAny<CancellationToken>()), Times.Once);
     }

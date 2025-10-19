@@ -9,10 +9,10 @@ public class UserTests
     [Fact]
     public void User_ShouldInitializeWithDefaultValues()
     {
-        // Arrange & Act
+        
         var user = new User();
 
-        // Assert
+        
         user.Id.Should().NotBeNullOrEmpty();
         user.FirstName.Should().Be(string.Empty);
         user.LastName.Should().Be(string.Empty);
@@ -25,7 +25,7 @@ public class UserTests
     [Fact]
     public void User_ShouldSetPropertiesCorrectly()
     {
-        // Arrange
+        
         var firstName = "John";
         var lastName = "Doe";
         var email = "john.doe@example.com";
@@ -33,7 +33,7 @@ public class UserTests
         var createdAt = DateTime.UtcNow;
         var lastLoginAt = DateTime.UtcNow;
 
-        // Act
+        
         var user = new User
         {
             FirstName = firstName,
@@ -44,7 +44,7 @@ public class UserTests
             LastLoginAt = lastLoginAt
         };
 
-        // Assert
+        
         user.FirstName.Should().Be(firstName);
         user.LastName.Should().Be(lastName);
         user.Email.Should().Be(email);
@@ -56,7 +56,7 @@ public class UserTests
     [Fact]
     public void User_ShouldAllowNullLastLoginAt()
     {
-        // Arrange & Act
+        
         var user = new User
         {
             FirstName = "John",
@@ -64,17 +64,17 @@ public class UserTests
             LastLoginAt = null
         };
 
-        // Assert
+        
         user.LastLoginAt.Should().BeNull();
     }
 
     [Fact]
     public void User_ShouldInitializeTodoItemsCollection()
     {
-        // Arrange & Act
+        
         var user = new User();
 
-        // Assert
+        
         user.TodoItems.Should().NotBeNull();
         user.TodoItems.Should().BeOfType<List<TodoItem>>();
     }
@@ -82,7 +82,7 @@ public class UserTests
     [Fact]
     public void User_ShouldAllowAddingTodoItems()
     {
-        // Arrange
+        
         var user = new User();
         var todoItem = new TodoItem
         {
@@ -90,10 +90,10 @@ public class UserTests
             UserId = "user123"
         };
 
-        // Act
+        
         user.TodoItems.Add(todoItem);
 
-        // Assert
+        
         user.TodoItems.Should().HaveCount(1);
         user.TodoItems.First().Should().Be(todoItem);
     }
@@ -105,14 +105,14 @@ public class UserTests
     [InlineData("John", "Doe")]
     public void User_ShouldAcceptVariousNameCombinations(string firstName, string lastName)
     {
-        // Arrange & Act
+        
         var user = new User
         {
             FirstName = firstName,
             LastName = lastName
         };
 
-        // Assert
+        
         user.FirstName.Should().Be(firstName);
         user.LastName.Should().Be(lastName);
     }

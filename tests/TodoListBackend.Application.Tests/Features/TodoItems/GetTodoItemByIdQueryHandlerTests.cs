@@ -25,7 +25,7 @@ public class GetTodoItemByIdQueryHandlerTests
     [Fact]
     public async Task Handle_ValidQuery_ShouldReturnTodoItemDto()
     {
-        // Arrange
+        
         var todoId = Guid.NewGuid();
         var userId = "user123";
         var query = new GetTodoItemByIdQuery { Id = todoId, UserId = userId };
@@ -59,10 +59,10 @@ public class GetTodoItemByIdQueryHandlerTests
         _mockMapper.Setup(m => m.Map<TodoItemDto>(todoItem))
             .Returns(expectedDto);
 
-        // Act
+        
         var result = await _handler.Handle(query, CancellationToken.None);
 
-        // Assert
+        
         result.Should().NotBeNull();
         result!.Id.Should().Be(todoId);
         result.Title.Should().Be(todoItem.Title);
@@ -78,7 +78,7 @@ public class GetTodoItemByIdQueryHandlerTests
     [Fact]
     public async Task Handle_TodoItemNotFound_ShouldReturnNull()
     {
-        // Arrange
+        
         var todoId = Guid.NewGuid();
         var userId = "user123";
         var query = new GetTodoItemByIdQuery { Id = todoId, UserId = userId };
@@ -86,10 +86,10 @@ public class GetTodoItemByIdQueryHandlerTests
         _mockRepository.Setup(r => r.GetByIdAsync(todoId, userId))
             .ReturnsAsync((TodoItem)null);
 
-        // Act
+        
         var result = await _handler.Handle(query, CancellationToken.None);
 
-        // Assert
+        
         result.Should().BeNull();
         
         _mockRepository.Verify(r => r.GetByIdAsync(todoId, userId), Times.Once);
@@ -99,17 +99,17 @@ public class GetTodoItemByIdQueryHandlerTests
     [Fact]
     public async Task Handle_EmptyId_ShouldCallRepositoryWithEmptyId()
     {
-        // Arrange
+        
         var userId = "user123";
         var query = new GetTodoItemByIdQuery { Id = Guid.Empty, UserId = userId };
 
         _mockRepository.Setup(r => r.GetByIdAsync(Guid.Empty, userId))
             .ReturnsAsync((TodoItem)null);
 
-        // Act
+        
         var result = await _handler.Handle(query, CancellationToken.None);
 
-        // Assert
+        
         result.Should().BeNull();
         
         _mockRepository.Verify(r => r.GetByIdAsync(Guid.Empty, userId), Times.Once);
@@ -118,17 +118,17 @@ public class GetTodoItemByIdQueryHandlerTests
     [Fact]
     public async Task Handle_EmptyUserId_ShouldCallRepositoryWithEmptyUserId()
     {
-        // Arrange
+        
         var todoId = Guid.NewGuid();
         var query = new GetTodoItemByIdQuery { Id = todoId, UserId = "" };
 
         _mockRepository.Setup(r => r.GetByIdAsync(todoId, ""))
             .ReturnsAsync((TodoItem)null);
 
-        // Act
+        
         var result = await _handler.Handle(query, CancellationToken.None);
 
-        // Assert
+        
         result.Should().BeNull();
         
         _mockRepository.Verify(r => r.GetByIdAsync(todoId, ""), Times.Once);
@@ -137,7 +137,7 @@ public class GetTodoItemByIdQueryHandlerTests
     [Fact]
     public async Task Handle_RepositoryThrowsException_ShouldPropagateException()
     {
-        // Arrange
+        
         var todoId = Guid.NewGuid();
         var userId = "user123";
         var query = new GetTodoItemByIdQuery { Id = todoId, UserId = userId };
@@ -145,7 +145,7 @@ public class GetTodoItemByIdQueryHandlerTests
         _mockRepository.Setup(r => r.GetByIdAsync(todoId, userId))
             .ThrowsAsync(new InvalidOperationException("Database error"));
 
-        // Act & Assert
+        
         await Assert.ThrowsAsync<InvalidOperationException>(() => 
             _handler.Handle(query, CancellationToken.None));
 

@@ -25,7 +25,7 @@ public class GetTodoItemsQueryHandlerFilterTests
     [Fact]
     public async Task Handle_WithIsCompletedFilter_ShouldPassFilterToRepository()
     {
-        // Arrange
+        
         var userId = "user123";
         var isCompleted = true;
         var query = new GetTodoItemsQuery 
@@ -65,10 +65,10 @@ public class GetTodoItemsQueryHandlerFilterTests
         _mockMapper.Setup(m => m.Map<List<TodoItemDto>>(todoItems))
             .Returns(expectedDtos);
 
-        // Act
+        
         var result = await _handler.Handle(query, CancellationToken.None);
 
-        // Assert
+        
         result.Should().NotBeNull();
         result.Should().HaveCount(1);
         result[0].IsCompleted.Should().BeTrue();
@@ -80,7 +80,7 @@ public class GetTodoItemsQueryHandlerFilterTests
     [Fact]
     public async Task Handle_WithPriorityFilter_ShouldPassFilterToRepository()
     {
-        // Arrange
+        
         var userId = "user123";
         var priority = 3;
         var query = new GetTodoItemsQuery 
@@ -120,10 +120,10 @@ public class GetTodoItemsQueryHandlerFilterTests
         _mockMapper.Setup(m => m.Map<List<TodoItemDto>>(todoItems))
             .Returns(expectedDtos);
 
-        // Act
+        
         var result = await _handler.Handle(query, CancellationToken.None);
 
-        // Assert
+        
         result.Should().NotBeNull();
         result.Should().HaveCount(1);
         result[0].Priority.Should().Be(priority);
@@ -135,7 +135,7 @@ public class GetTodoItemsQueryHandlerFilterTests
     [Fact]
     public async Task Handle_WithBothFilters_ShouldPassBothFiltersToRepository()
     {
-        // Arrange
+        
         var userId = "user123";
         var isCompleted = false;
         var priority = 2;
@@ -177,10 +177,10 @@ public class GetTodoItemsQueryHandlerFilterTests
         _mockMapper.Setup(m => m.Map<List<TodoItemDto>>(todoItems))
             .Returns(expectedDtos);
 
-        // Act
+        
         var result = await _handler.Handle(query, CancellationToken.None);
 
-        // Assert
+        
         result.Should().NotBeNull();
         result.Should().HaveCount(1);
         result[0].IsCompleted.Should().BeFalse();
@@ -195,7 +195,7 @@ public class GetTodoItemsQueryHandlerFilterTests
     [InlineData(false)]
     public async Task Handle_WithIsCompletedVariations_ShouldHandleBothValues(bool isCompleted)
     {
-        // Arrange
+        
         var userId = "user123";
         var query = new GetTodoItemsQuery 
         { 
@@ -212,10 +212,10 @@ public class GetTodoItemsQueryHandlerFilterTests
         _mockMapper.Setup(m => m.Map<List<TodoItemDto>>(todoItems))
             .Returns(expectedDtos);
 
-        // Act
+        
         var result = await _handler.Handle(query, CancellationToken.None);
 
-        // Assert
+        
         result.Should().NotBeNull();
         result.Should().BeEmpty();
         
@@ -229,7 +229,7 @@ public class GetTodoItemsQueryHandlerFilterTests
     [InlineData(5)]
     public async Task Handle_WithDifferentPriorities_ShouldPassCorrectPriority(int priority)
     {
-        // Arrange
+        
         var userId = "user123";
         var query = new GetTodoItemsQuery 
         { 
@@ -246,10 +246,10 @@ public class GetTodoItemsQueryHandlerFilterTests
         _mockMapper.Setup(m => m.Map<List<TodoItemDto>>(todoItems))
             .Returns(expectedDtos);
 
-        // Act
+        
         var result = await _handler.Handle(query, CancellationToken.None);
 
-        // Assert
+        
         result.Should().NotBeNull();
         
         _mockRepository.Verify(r => r.GetAllAsync(userId, null, priority), Times.Once);

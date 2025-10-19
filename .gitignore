@@ -467,3 +467,4 @@ jspm_packages/
 # Application specific
 appsettings.local.json
 appsettings.*.local.json
+scripts/

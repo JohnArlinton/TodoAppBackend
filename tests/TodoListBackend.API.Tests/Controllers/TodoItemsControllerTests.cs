@@ -27,7 +27,7 @@ public class TodoItemsControllerTests
         _mockMediator = new Mock<IMediator>();
         _controller = new TodoItemsController(_mockMediator.Object);
 
-        // Setup user context
+        
         var claims = new List<Claim>
         {
             new(ClaimTypes.NameIdentifier, _userId)
@@ -47,7 +47,7 @@ public class TodoItemsControllerTests
     [Fact]
     public async Task Get_ShouldReturnOkWithTodoItems()
     {
-        // Arrange
+        
         var todoItems = new List<TodoItemDto>
         {
             new()
@@ -75,10 +75,10 @@ public class TodoItemsControllerTests
         _mockMediator.Setup(m => m.Send(It.Is<GetTodoItemsQuery>(q => q.UserId == _userId), It.IsAny<CancellationToken>()))
             .ReturnsAsync(todoItems);
 
-        // Act
+        
         var result = await _controller.GetTodoItems();
 
-        // Assert
+        
         result.Result.Should().BeOfType<OkObjectResult>();
         var okResult = result.Result as OkObjectResult;
         var apiResponse = okResult!.Value as ApiResponse<List<TodoItemDto>>;
@@ -92,7 +92,7 @@ public class TodoItemsControllerTests
     [Fact]
     public async Task GetById_ExistingTodoItem_ShouldReturnOkWithTodoItem()
     {
-        // Arrange
+        
         var todoItemId = Guid.NewGuid();
         var todoItem = new TodoItemDto
         {
@@ -108,10 +108,10 @@ public class TodoItemsControllerTests
         _mockMediator.Setup(m => m.Send(It.Is<GetTodoItemByIdQuery>(q => q.Id == todoItemId && q.UserId == _userId), It.IsAny<CancellationToken>()))
             .ReturnsAsync(todoItem);
 
-        // Act
+        
         var result = await _controller.GetTodoItem(todoItemId);
 
-        // Assert
+        
         result.Result.Should().BeOfType<OkObjectResult>();
         var okResult = result.Result as OkObjectResult;
         var apiResponse = okResult!.Value as ApiResponse<TodoItemDto>;
@@ -125,7 +125,7 @@ public class TodoItemsControllerTests
     [Fact]
     public async Task Create_ValidTodoItem_ShouldReturnCreatedAtAction()
     {
-        // Arrange
+        
         var createDto = new CreateTodoItemDto
         {
             Title = "New Todo",
@@ -154,10 +154,10 @@ public class TodoItemsControllerTests
             c.UserId == _userId), It.IsAny<CancellationToken>()))
             .ReturnsAsync(createdTodoItem);
 
-        // Act
+        
         var result = await _controller.CreateTodoItem(createDto);
 
-        // Assert
+        
         result.Result.Should().BeOfType<CreatedAtActionResult>();
         var createdResult = result.Result as CreatedAtActionResult;
         createdResult!.ActionName.Should().Be(nameof(_controller.GetTodoItem));
@@ -173,7 +173,7 @@ public class TodoItemsControllerTests
     [Fact]
     public async Task Update_ValidTodoItem_ShouldReturnOk()
     {
-        // Arrange
+        
         var todoItemId = Guid.NewGuid();
         var updateDto = new UpdateTodoItemDto
         {
@@ -207,10 +207,10 @@ public class TodoItemsControllerTests
             c.UserId == _userId), It.IsAny<CancellationToken>()))
             .ReturnsAsync(updatedTodoItem);
 
-        // Act
+        
         var result = await _controller.UpdateTodoItem(todoItemId, updateDto);
 
-        // Assert
+        
         result.Result.Should().BeOfType<OkObjectResult>();
         var okResult = result.Result as OkObjectResult;
         var apiResponse = okResult!.Value as ApiResponse<TodoItemDto>;
@@ -224,15 +224,15 @@ public class TodoItemsControllerTests
     [Fact]
     public async Task Delete_ExistingTodoItem_ShouldReturnOk()
     {
-        // Arrange
+        
         var todoItemId = Guid.NewGuid();
         _mockMediator.Setup(m => m.Send(It.Is<DeleteTodoItemCommand>(c => c.Id == todoItemId && c.UserId == _userId), It.IsAny<CancellationToken>()))
             .ReturnsAsync(true);
 
-        // Act
+        
         var result = await _controller.DeleteTodoItem(todoItemId);
 
-        // Assert
+        
         result.Result.Should().BeOfType<OkObjectResult>();
         var okResult = result.Result as OkObjectResult;
         var apiResponse = okResult!.Value as ApiResponse<string>;
@@ -245,14 +245,14 @@ public class TodoItemsControllerTests
     [Fact]
     public async Task Create_InvalidModelState_ShouldReturnBadRequest()
     {
-        // Arrange
+        
         _controller.ModelState.AddModelError("Title", "Title is required");
         var createDto = new CreateTodoItemDto();
 
-        // Act
+        
         var result = await _controller.CreateTodoItem(createDto);
 
-        // Assert
+        
         result.Result.Should().BeOfType<BadRequestObjectResult>();
         _mockMediator.Verify(m => m.Send(It.IsAny<CreateTodoItemCommand>(), It.IsAny<CancellationToken>()), Times.Never);
     }
@@ -260,14 +260,14 @@ public class TodoItemsControllerTests
     [Fact]
     public async Task Update_InvalidModelState_ShouldReturnBadRequest()
     {
-        // Arrange
+        
         _controller.ModelState.AddModelError("Title", "Title is required");
         var updateDto = new UpdateTodoItemDto();
 
-        // Act
+        
         var result = await _controller.UpdateTodoItem(Guid.NewGuid(), updateDto);
 
-        // Assert
+        
         result.Result.Should().BeOfType<BadRequestObjectResult>();
         _mockMediator.Verify(m => m.Send(It.IsAny<UpdateTodoItemCommand>(), It.IsAny<CancellationToken>()), Times.Never);
     }
@@ -275,15 +275,15 @@ public class TodoItemsControllerTests
     [Fact]
     public async Task GetById_WithEmptyId_ShouldStillCallMediator()
     {
-        // Arrange
+        
         var emptyId = Guid.Empty;
         _mockMediator.Setup(m => m.Send(It.Is<GetTodoItemByIdQuery>(q => q.Id == emptyId && q.UserId == _userId), It.IsAny<CancellationToken>()))
             .ReturnsAsync((TodoItemDto?)null);
 
-        // Act
+        
         var result = await _controller.GetTodoItem(emptyId);
 
-        // Assert
+        
         result.Result.Should().BeOfType<NotFoundObjectResult>();
         _mockMediator.Verify(m => m.Send(It.Is<GetTodoItemByIdQuery>(q => q.Id == emptyId && q.UserId == _userId), It.IsAny<CancellationToken>()), Times.Once);
     }
@@ -291,15 +291,15 @@ public class TodoItemsControllerTests
     [Fact]
     public async Task Delete_WithEmptyId_ShouldStillCallMediator()
     {
-        // Arrange
+        
         var emptyId = Guid.Empty;
         _mockMediator.Setup(m => m.Send(It.Is<DeleteTodoItemCommand>(c => c.Id == emptyId && c.UserId == _userId), It.IsAny<CancellationToken>()))
             .ReturnsAsync(false);
 
-        // Act
+        
         var result = await _controller.DeleteTodoItem(emptyId);
 
-        // Assert
+        
         result.Result.Should().BeOfType<NotFoundObjectResult>();
         _mockMediator.Verify(m => m.Send(It.Is<DeleteTodoItemCommand>(c => c.Id == emptyId && c.UserId == _userId), It.IsAny<CancellationToken>()), Times.Once);
     }

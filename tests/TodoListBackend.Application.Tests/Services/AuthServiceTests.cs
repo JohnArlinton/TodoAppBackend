@@ -81,7 +81,7 @@ public class AuthServiceTests
         _mockConfiguration = new Mock<IConfiguration>();
         _mockMapper = new Mock<IMapper>();
 
-        // Setup JWT configuration
+        
         var jwtSection = new Mock<IConfigurationSection>();
         jwtSection.Setup(x => x["SecretKey"]).Returns("super-secret-key-that-is-long-enough-for-jwt-signing-minimum-256-bits");
         jwtSection.Setup(x => x["Issuer"]).Returns("TodoListApp");
@@ -100,7 +100,7 @@ public class AuthServiceTests
     [Fact]
     public async Task LoginAsync_ValidCredentials_ShouldReturnAuthResponseDto()
     {
-        // Arrange
+        
         var email = "test@example.com";
         var password = "ValidPassword123!";
         var user = new User
@@ -126,11 +126,11 @@ public class AuthServiceTests
         _mockMapper.Setup(m => m.Map<UserDto>(user))
             .Returns(userDto);
 
-        // Act
+        
         var loginDto = new LoginDto { Email = email, Password = password };
         var result = await _authService.LoginAsync(loginDto);
 
-        // Assert
+        
         result.Should().NotBeNull();
         result.Token.Should().NotBeNullOrEmpty();
         result.ExpiresAt.Should().BeAfter(DateTime.UtcNow);
@@ -140,13 +140,13 @@ public class AuthServiceTests
     [Fact]
     public async Task LoginAsync_UserNotFound_ShouldThrowUnauthorizedAccessException()
     {
-        // Arrange
+        
         var email = "nonexistent@example.com";
         var password = "password";
 
         _fakeUserManager.FindByEmailResult = null;
 
-        // Act & Assert
+        
         var loginDto = new LoginDto { Email = email, Password = password };
         await Assert.ThrowsAsync<UnauthorizedAccessException>(() => _authService.LoginAsync(loginDto));
     }
@@ -154,7 +154,7 @@ public class AuthServiceTests
     [Fact]
     public async Task LoginAsync_InvalidPassword_ShouldThrowUnauthorizedAccessException()
     {
-        // Arrange
+        
         var email = "test@example.com";
         var password = "WrongPassword";
         var user = new User
@@ -167,7 +167,7 @@ public class AuthServiceTests
         _fakeUserManager.FindByEmailResult = user;
         _fakeSignInManager.CheckPasswordSignInAsyncResult = SignInResult.Failed;
 
-        // Act & Assert
+        
         var loginDto = new LoginDto { Email = email, Password = password };
         await Assert.ThrowsAsync<UnauthorizedAccessException>(() => _authService.LoginAsync(loginDto));
     }
@@ -175,7 +175,7 @@ public class AuthServiceTests
     [Fact]
     public async Task RegisterAsync_ValidData_ShouldReturnAuthResponseDto()
     {
-        // Arrange
+        
         var email = "newuser@example.com";
         var password = "StrongPassword123!";
         var firstName = "John";
@@ -195,11 +195,11 @@ public class AuthServiceTests
         _mockMapper.Setup(m => m.Map<UserDto>(It.IsAny<User>()))
             .Returns(userDto);
 
-        // Act
+        
         var registerDto = new RegisterDto { Email = email, Password = password, FirstName = firstName, LastName = lastName };
         var result = await _authService.RegisterAsync(registerDto);
 
-        // Assert
+        
         result.Should().NotBeNull();
         result.Token.Should().NotBeNullOrEmpty();
         result.ExpiresAt.Should().BeAfter(DateTime.UtcNow);
@@ -209,7 +209,7 @@ public class AuthServiceTests
     [Fact]
     public async Task RegisterAsync_DuplicateEmail_ShouldThrowInvalidOperationException()
     {
-        // Arrange
+        
         var email = "existing@example.com";
         var password = "StrongPassword123!";
         var firstName = "John";
@@ -219,7 +219,7 @@ public class AuthServiceTests
 
         _fakeUserManager.FindByEmailResult = existingUser;
 
-        // Act & Assert
+        
         var registerDto = new RegisterDto { Email = email, Password = password, FirstName = firstName, LastName = lastName };
         await Assert.ThrowsAsync<InvalidOperationException>(() => _authService.RegisterAsync(registerDto));
     }
@@ -227,7 +227,7 @@ public class AuthServiceTests
     [Fact]
     public async Task RegisterAsync_CreateUserFails_ShouldThrowInvalidOperationException()
     {
-        // Arrange
+        
         var email = "newuser@example.com";
         var password = "StrongPassword123!";
         var firstName = "John";
@@ -241,7 +241,7 @@ public class AuthServiceTests
         _fakeUserManager.FindByEmailResult = null;
         _fakeUserManager.CreateAsyncResult = IdentityResult.Failed(identityErrors);
 
-        // Act & Assert
+        
         var registerDto = new RegisterDto { Email = email, Password = password, FirstName = firstName, LastName = lastName };
         var exception = await Assert.ThrowsAsync<InvalidOperationException>(() => _authService.RegisterAsync(registerDto));
         

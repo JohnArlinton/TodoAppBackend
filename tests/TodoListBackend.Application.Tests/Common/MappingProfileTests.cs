@@ -24,14 +24,14 @@ public class MappingProfileTests
     [Fact]
     public void MappingProfile_ShouldHaveValidConfiguration()
     {
-        // Act & Assert
+        
         _mapper.ConfigurationProvider.AssertConfigurationIsValid();
     }
 
     [Fact]
     public void TodoItem_To_TodoItemDto_ShouldMapCorrectly()
     {
-        // Arrange
+        
         var todoItem = new TodoItem
         {
             Id = Guid.NewGuid(),
@@ -46,10 +46,10 @@ public class MappingProfileTests
             UserId = "user-123"
         };
 
-        // Act
+        
         var dto = _mapper.Map<TodoItemDto>(todoItem);
 
-        // Assert
+        
         dto.Should().NotBeNull();
         dto.Id.Should().Be(todoItem.Id);
         dto.Title.Should().Be(todoItem.Title);
@@ -65,7 +65,7 @@ public class MappingProfileTests
     [Fact]
     public void CreateTodoItemDto_To_TodoItem_ShouldMapCorrectly()
     {
-        // Arrange
+        
         var createDto = new CreateTodoItemDto
         {
             Title = "New Todo",
@@ -74,23 +74,23 @@ public class MappingProfileTests
             DueDate = DateTime.UtcNow.AddDays(2)
         };
 
-        // Act
+        
         var todoItem = _mapper.Map<TodoItem>(createDto);
 
-        // Assert
+        
         todoItem.Should().NotBeNull();
         todoItem.Title.Should().Be(createDto.Title);
         todoItem.Description.Should().Be(createDto.Description);
         todoItem.Priority.Should().Be(createDto.Priority);
         todoItem.DueDate.Should().Be(createDto.DueDate);
-        todoItem.IsCompleted.Should().BeFalse(); // Default value
-        todoItem.CompletedAt.Should().BeNull(); // Default value
+        todoItem.IsCompleted.Should().BeFalse(); 
+        todoItem.CompletedAt.Should().BeNull(); 
     }
 
     [Fact]
     public void UpdateTodoItemDto_To_TodoItem_ShouldMapCorrectly()
     {
-        // Arrange
+        
         var updateDto = new UpdateTodoItemDto
         {
             Title = "Updated Todo",
@@ -100,10 +100,10 @@ public class MappingProfileTests
             DueDate = DateTime.UtcNow.AddDays(3)
         };
 
-        // Act
+        
         var todoItem = _mapper.Map<TodoItem>(updateDto);
 
-        // Assert
+        
         todoItem.Should().NotBeNull();
         todoItem.Title.Should().Be(updateDto.Title);
         todoItem.Description.Should().Be(updateDto.Description);
@@ -115,7 +115,7 @@ public class MappingProfileTests
     [Fact]
     public void TodoItem_WithNullValues_ShouldMapCorrectly()
     {
-        // Arrange
+        
         var todoItem = new TodoItem
         {
             Id = Guid.NewGuid(),
@@ -130,10 +130,10 @@ public class MappingProfileTests
             UserId = "user-123"
         };
 
-        // Act
+        
         var dto = _mapper.Map<TodoItemDto>(todoItem);
 
-        // Assert
+        
         dto.Should().NotBeNull();
         dto.Id.Should().Be(todoItem.Id);
         dto.Title.Should().Be(todoItem.Title);
@@ -147,7 +147,7 @@ public class MappingProfileTests
     [Fact]
     public void CreateTodoItemDto_WithNullValues_ShouldMapCorrectly()
     {
-        // Arrange
+        
         var createDto = new CreateTodoItemDto
         {
             Title = "New Todo",
@@ -156,10 +156,10 @@ public class MappingProfileTests
             DueDate = null
         };
 
-        // Act
+        
         var todoItem = _mapper.Map<TodoItem>(createDto);
 
-        // Assert
+        
         todoItem.Should().NotBeNull();
         todoItem.Title.Should().Be(createDto.Title);
         todoItem.Description.Should().BeNull();
@@ -170,7 +170,7 @@ public class MappingProfileTests
     [Fact]
     public void UpdateTodoItemDto_WithNullValues_ShouldMapCorrectly()
     {
-        // Arrange
+        
         var updateDto = new UpdateTodoItemDto
         {
             Title = "Updated Todo",
@@ -180,10 +180,10 @@ public class MappingProfileTests
             DueDate = null
         };
 
-        // Act
+        
         var todoItem = _mapper.Map<TodoItem>(updateDto);
 
-        // Assert
+        
         todoItem.Should().NotBeNull();
         todoItem.Title.Should().Be(updateDto.Title);
         todoItem.Description.Should().BeNull();

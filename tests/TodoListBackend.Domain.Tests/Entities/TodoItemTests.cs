@@ -1,4 +1,4 @@
-﻿using FluentAssertions;
+using FluentAssertions;
 using TodoListBackend.Domain.Entities;
 using Xunit;
 
@@ -9,10 +9,10 @@ public class TodoItemTests
     [Fact]
     public void TodoItem_ShouldInitializeWithDefaultValues()
     {
-        // Arrange & Act
+        
         var todoItem = new TodoItem();
 
-        // Assert
+        
         todoItem.Id.Should().NotBeEmpty();
         todoItem.Title.Should().Be(string.Empty);
         todoItem.Description.Should().BeNull();
@@ -28,7 +28,7 @@ public class TodoItemTests
     [Fact]
     public void TodoItem_ShouldSetPropertiesCorrectly()
     {
-        // Arrange
+        
         var id = Guid.NewGuid();
         var title = "Test Todo";
         var description = "Test Description";
@@ -36,7 +36,7 @@ public class TodoItemTests
         var createdAt = DateTime.UtcNow;
         var dueDate = DateTime.UtcNow.AddDays(7);
 
-        // Act
+        
         var todoItem = new TodoItem
         {
             Id = id,
@@ -51,7 +51,7 @@ public class TodoItemTests
             DueDate = dueDate
         };
 
-        // Assert
+        
         todoItem.Id.Should().Be(id);
         todoItem.Title.Should().Be(title);
         todoItem.Description.Should().Be(description);
@@ -70,38 +70,38 @@ public class TodoItemTests
     [InlineData(3)]
     public void TodoItem_ShouldAcceptValidPriorityValues(int priority)
     {
-        // Arrange & Act
+        
         var todoItem = new TodoItem { Priority = priority };
 
-        // Assert
+        
         todoItem.Priority.Should().Be(priority);
     }
 
     [Fact]
     public void TodoItem_ShouldAllowNullDescription()
     {
-        // Arrange & Act
+        
         var todoItem = new TodoItem
         {
             Title = "Test Todo",
             Description = null
         };
 
-        // Assert
+        
         todoItem.Description.Should().BeNull();
     }
 
     [Fact]
     public void TodoItem_ShouldAllowNullDueDate()
     {
-        // Arrange & Act
+        
         var todoItem = new TodoItem
         {
             Title = "Test Todo",
             DueDate = null
         };
 
-        // Assert
+        
         todoItem.DueDate.Should().BeNull();
     }
 }
